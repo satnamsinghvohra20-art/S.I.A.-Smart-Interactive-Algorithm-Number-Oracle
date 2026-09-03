@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data & Test Files
+game_data.json
+test_*.json
+test_*.csv
+test_*.md
+export_stats.csv
+match_report.md
+
+# Environments & IDEs
+.env
+.venv
+env/
+venv/
+ENV/
+.vscode/
+.idea/
+.system_generated/
+*.log

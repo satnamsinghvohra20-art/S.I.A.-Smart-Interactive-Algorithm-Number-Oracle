@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Ultimate Number Guessing Suite</title>
+  <meta name="description" content="Ultimate Python Number Guessing Game with 110+ features, AI opponents, and rich analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="glass-panel header-bar">
+      <div class="brand">
+        <span class="logo-icon">🎮</span>
+        <div>
+          <h1 class="brand-title">NUMBER GUESSING SUITE</h1>
+          <span class="badge-tag">110+ Features • Pro Edition</span>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div class="stat-pill" title="Current Player Level">
+          <span class="pill-icon">⭐</span>
+          <span id="player-lvl-title">Lvl 1 Novice</span>
+        </div>
+        <div class="stat-pill" title="Virtual Coin Wallet">
+          <span class="pill-icon">🪙</span>
+          <span id="player-coins">100</span>
+        </div>
+        <div class="stat-pill" title="Active Win Streak">
+          <span class="pill-icon">🔥</span>
+          <span id="player-streak">0</span>
+        </div>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound FX">🔊</button>
+        <button id="btn-theme" class="icon-btn" title="Cycle Visual Theme">🎨</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="arena">🎯 Game Arena</button>
+      <button class="tab-btn" data-tab="modes">🎮 Modes & Difficulty</button>
+      <button class="tab-btn" data-tab="stats">📊 Analytics & Graphs</button>
+      <button class="tab-btn" data-tab="achievements">🏆 Achievements</button>
+      <button class="tab-btn" data-tab="leaderboard">👑 High Scores</button>
+    </nav>
+
+    <!-- Main Content Panels -->
+    <main class="main-content">
+      <!-- 1. Game Arena Panel -->
+      <section id="panel-arena" class="tab-panel active">
+        <div class="arena-grid">
+          <!-- Left: Game Controls & Visualizer -->
+          <div class="glass-panel match-card">
+            <div class="match-header">
+              <div>
+                <span id="lbl-mode-tag" class="mode-badge">🎯 CLASSIC MODE</span>
+                <span id="lbl-diff-tag" class="diff-badge">MEDIUM</span>
+              </div>
+              <div id="timer-box" class="timer-display" style="display: none;">
+                ⏱️ <span id="timer-val">30</span>s
+              </div>
+            </div>
+
+            <!-- Visual Range Slider Track -->
+            <div class="range-visualizer">
+              <div class="range-labels">
+                <span id="range-min-label">1</span>
+                <span class="target-clue">Target Within Range</span>
+                <span id="range-max-label">100</span>
+              </div>
+              <div class="range-track">
+                <div id="range-bar" class="range-fill" style="left: 0%; width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Hearts / Lives Counter -->
+            <div class="lives-indicator">
+              <span class="lives-label">LIVES:</span>
+              <div id="hearts-container" class="hearts-row">
+                ❤️❤️❤️❤️❤️❤️❤️❤️
+              </div>
+              <span id="lives-count-text" class="lives-subtext">(8 remaining)</span>
+            </div>
+
+            <!-- Feedback Alert -->
+            <div id="feedback-box" class="feedback-banner">
+              🎯 Game ready! Enter your first guess below.
+            </div>
+
+            <!-- Input Box & Buttons -->
+            <div class="input-row">
+              <input type="number" id="guess-input" placeholder="Type number..." autocomplete="off">
+              <button id="btn-submit-guess" class="btn-primary">GUESS ➤</button>
+              <button id="btn-open-hints" class="btn-warning">💡 Clues</button>
+              <button id="btn-restart" class="btn-success">🔄 New</button>
+            </div>
+
+            <!-- Virtual Numpad -->
+            <div class="numpad-grid">
+              <button class="num-key" data-num="1">1</button>
+              <button class="num-key" data-num="2">2</button>
+              <button class="num-key" data-num="3">3</button>
+              <button class="num-key" data-num="4">4</button>
+              <button class="num-key" data-num="5">5</button>
+              <button class="num-key" data-num="6">6</button>
+              <button class="num-key" data-num="7">7</button>
+              <button class="num-key" data-num="8">8</button>
+              <button class="num-key" data-num="9">9</button>
+              <button class="num-key num-action" id="num-clear">CLR</button>
+              <button class="num-key" data-num="0">0</button>
+              <button class="num-key num-action" id="num-back">⌫</button>
+            </div>
+          </div>
+
+          <!-- Right: Move Log & Turn Feed -->
+          <div class="glass-panel log-card">
+            <h2 class="card-title">📜 Match Turn History</h2>
+            <div id="moves-log-list" class="moves-list">
+              <div class="empty-state">No guesses made yet this round.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Modes & Difficulties Panel -->
+      <section id="panel-modes" class="tab-panel">
+        <div class="glass-panel">
+          <h2 class="section-title">Select Game Mode</h2>
+          <div id="modes-grid" class="modes-selection-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+          <h2 class="section-title" style="margin-top: 30px;">Select Difficulty Preset</h2>
+          <div id="diffs-grid" class="diffs-selection-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Statistics & Analytics Panel -->
+      <section id="panel-stats" class="tab-panel">
+        <div class="stats-overview-grid">
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Total Matches</span>
+            <span id="kpi-played" class="kpi-value">0</span>
+          </div>
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Matches Won</span>
+            <span id="kpi-won" class="kpi-value highlight-green">0</span>
+          </div>
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Win Rate</span>
+            <span id="kpi-winrate" class="kpi-value highlight-cyan">0%</span>
+          </div>
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Avg. Guesses</span>
+            <span id="kpi-avg-guesses" class="kpi-value">0.0</span>
+          </div>
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Speedrun Record</span>
+            <span id="kpi-fastest" class="kpi-value highlight-yellow">0.0s</span>
+          </div>
+          <div class="glass-panel kpi-card">
+            <span class="kpi-label">Longest Streak</span>
+            <span id="kpi-streak" class="kpi-value highlight-rose">0</span>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="margin-top: 20px;">
+          <h2 class="card-title">📈 Information Theory & Efficiency Benchmark</h2>
+          <p class="desc-text">Binary search theoretically guarantees convergence in at most ⌈log₂(N)⌉ steps.</p>
+          <div class="efficiency-gauge-box">
+            <div class="benchmark-item">
+              <span>Range 1-50: <strong>6 Guesses Max</strong></span>
+            </div>
+            <div class="benchmark-item">
+              <span>Range 1-100: <strong>7 Guesses Max</strong></span>
+            </div>
+            <div class="benchmark-item">
+              <span>Range 1-500: <strong>9 Guesses Max</strong></span>
+            </div>
+            <div class="benchmark-item">
+              <span>Range 1-1,000: <strong>10 Guesses Max</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Achievements Panel -->
+      <section id="panel-achievements" class="tab-panel">
+        <div class="glass-panel">
+          <h2 class="section-title">🏆 Trophies & Badges</h2>
+          <div id="achievements-grid" class="achievements-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. High Score Leaderboard Panel -->
+      <section id="panel-leaderboard" class="tab-panel">
+        <div class="glass-panel">
+          <h2 class="section-title">👑 Global High Score Hall of Fame</h2>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Mode</th>
+                  <th>Difficulty</th>
+                  <th>Guesses</th>
+                  <th>Score</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hints & Power-ups Drawer Modal -->
+    <div id="hints-modal" class="modal-overlay">
+      <div class="modal-card glass-panel">
+        <div class="modal-header">
+          <h3>💡 Buy Mathematical Hints & Power-ups</h3>
+          <button id="btn-close-hints" class="modal-close-btn">&times;</button>
+        </div>
+        <p class="modal-subtitle">Spend virtual coins earned by winning games.</p>
+        <div id="hints-list" class="hints-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
