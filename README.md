@@ -1,5 +1,11 @@
 # 🔮 S.I.A. (Smart Interactive Algorithm) — Number Oracle (110+ Features)
 
+<!-- portfolio-summary:start -->
+## Project overview
+**About:** Python number-guessing game suite with interactive web, desktop and terminal modes, multiple game types, hints and statistics.
+**Deployment:** Local web mode only. Its prototype stores game and leaderboard state in one shared server process without user authentication.
+<!-- portfolio-summary:end -->
+
 A feature-complete, enterprise-grade Python Number Guessing Gaming Suite featuring **110+ advanced features**, 3 unique user interfaces (**Rich Terminal CLI**, **Modern Desktop GUI**, and **Interactive Web App**), AI dueling algorithms, a persistent RPG progression economy, sound effects & voice synthesis, multi-language localization, and comprehensive statistical analytics.
 
 ---
